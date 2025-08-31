@@ -1,0 +1,49 @@
+<div class="add-margin">
+  <div data-search-ingredients-target='list' class='row d-flex justify-content-center' data-controller="select-ingredient">
+    <div class='d-flex justify-content-center'>
+      <%= link_to "#", data: { action: "click->select-ingredient#submit" }, class: "btn btn-green px-2 mb-2", style: "width: 200px;" do %>
+        <%= image_tag 'cooking-64.png' %>
+        <p>Kouakou'ziner ?</p>
+      <% end %>
+    </div>
+
+  <%# <button data-action="click->select-ingredient#submit" class="btn btn-green px-2 mb-2"> Kouakou'ziner </button> %>
+  <% if !@ingredients.empty? %>
+    <% @ingredients.each do |ingredient| %>
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-4">
+        <div id='ingredient-card' class="card h-100 shadow-sm" style="background-color: #f8f9fa;">
+          <div class="card-body d-flex flex-column my-card" data-action="click->select-ingredient#append">
+            <h5 class="card-title" style="font-family: Pacifico;"><%= ingredient.name %></h5>
+            <p class="card-text fw-bold" style="color: black;">
+              Quantity: <%= ingredient.amount %> <%= ingredient.unit %><br>
+              <% count = (ingredient.expiration - Date.today).to_i %>
+              <% color = if count <= 3 %>
+                <% 'text-danger'%>
+              <% elsif count.between?(4, 6) %>
+                <% 'text-warning' %>
+              <% else %>
+                <% 'text-success'%>
+              <% end %>
+              <p class="fw-bold <%= color %>"> Days left : <%= (ingredient.expiration - Date.today).to_i %></p>
+            </p>
+            <div class="mt-auto d-flex justify-content-evenly">
+              <div class="edit">
+                <%= link_to edit_ingredient_path(ingredient) do %>
+                  <%= image_tag 'editing.png', alt: 'Editing ingredient' %>
+                <% end %>
+              </div>
+              <div id='delete'>
+                <%= link_to ingredient_path(ingredient), class: "navbar-brand", data: {turbo_method: :delete, turbo_confirm: "Delete ingredient from fridge"} do %>
+                  <%= image_tag 'bin.png', alt: 'Delete ingredient from fridge' %>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <p>Sorry, we dont find your ingredient</p>
+  <% end %>
+  </div>
+</div>
